@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .work-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+            cursor: pointer;
+        }
+
+        .work-card:nth-child(1) { animation-delay: 0.1s; }
+        .work-card:nth-child(2) { animation-delay: 0.2s; }
+        .work-card:nth-child(3) { animation-delay: 0.3s; }
+        .work-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .work-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .work-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .work-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .work-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            margin: 20px auto;
+            display: block;
+            width: fit-content;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Jump Scare Styles */
+        .jumpscare {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .jumpscare.active {
+            display: flex;
+            animation: flash 0.1s ease-in-out 3;
+        }
+
+        .jumpscare-image {
+            font-size: 20em;
+            animation: scareZoom 0.3s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scareZoom {
+            from {
+                transform: scale(0.1);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Welcome to My Portfolio</h1>
+            <p class="subtitle">Crafting Digital Experiences</p>
+        </header>
+
+        <div class="work-grid">
+            <div class="work-card">
+                <div class="work-icon">🎨</div>
+                <h3>Design</h3>
+                <p>Creating beautiful and intuitive user interfaces that engage and delight users.</p>
+            </div>
+
+            <div class="work-card">
+                <div class="work-icon">💻</div>
+                <h3>Development</h3>
+                <p>Building robust and scalable web applications with modern technologies.</p>
+            </div>
+
+            <div class="work-card">
+                <div class="work-icon">🚀</div>
+                <h3>Innovation</h3>
+                <p>Pushing boundaries and exploring new possibilities in the digital space.</p>
+            </div>
+
+            <div class="work-card">
+                <div class="work-icon">✨</div>
+                <h3>Excellence</h3>
+                <p>Delivering high-quality work that exceeds expectations every time.</p>
+            </div>
+        </div>
+
+        <a href="#" class="cta-button" id="ctaBtn">View My Work</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 My Portfolio. All rights reserved.</p>
+    </footer>
+
+    <div class="jumpscare" id="jumpscare">
+        <div class="jumpscare-image">👻</div>
+    </div>
+
+    <audio id="scareSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYmOk5idn6Sora+xsrO0tbW1tbW0s7KxsK6rqKSgm5aRjIeChH+AfYJ+hYF/hH6EgoOEg4KEhISEg4SEg4SEhYSEhIODhISEg4OEg4SEhYODhISDg4ODg4SEhYSEhYWFhYaGhoeHh4iIiImJiYqKiYqJiomKiYqJiYiIiIeHhoWFhIODgoGBgIB/f35+fX18fHx7e3t7e3t7fHx8fH19fX5+f3+AgIGBgoKDg4SEhYWGhoeHiIiJiYqKi4uMjI2Njo6Pj5CQkZGSkpOTlJSVlZaWl5eYmJmZmpqbm5ycnZ2enp+foKChoaKio6OkpKWlpqanp6ioqamqqquqq6qrqqqqqqmpqKinpqalmZSPioWAe3dzb2toZWJfXFpXVVNSUE9OTU1MTExMTExNTk5PUFFSVFVXWVxeYWRmaWxwc3d7f4OHi4+TlpmcnqCio6Smpqamp6elpaSkop+dnJqYlZOQjo2LiYiGhIODgoKBgYGAgICAgICAgIGBgYKCg4OEhIWFhoaHh4iIiYiJiYmJiImIh4aFhYSEg4OCgoGBgIB/f35+fX19fHx8e3t7e3t6enp6enp6enp6enp6e3t7e3x8fH19fn5/f4CAgYGCgoODhIWEhYWGhoaHh4iIiImJiYmKioqKi4uLi4yMjI2Njo6Oj5CQkJGRkpKTk5SVlJWVlpaXl5iYmJmZmpqbm5ycnZ2enp+foKChoaKio6Okpaanp6ipqqusra6vsLGysbKxsrGysbCwr62sq6qpqKelpaSkop+dnJqYlpSSkI6MioiGhIOBgH9+fXt6eXh3dnV0c3JxcG9ub21sbGtramloZ2dmZmVlZGRkY2NjY2NjY2RkZGVlZWZnZ2hpamtsbW5wcXN0dnd5e3x+gIKEhomLjY+RlJaYm52goqWnqaytrrCxs7S1t7i5uru8vb6/wMHCw8TExcbGx8fIycnKysrKysnIx8bFxMPCwMC/vby6uLa0sq+sqaalop+cm5iWk5COf4F9gIGAfX57fXt+fHt+fHx7e3x7e3t7fHx8fH19fn5/f4CAgYGCgoODhISFhYaGh4eIiImJioqLi4yMjY2Ojo+PkJCRkZKSk5OUlJWVlpaXl5iYmZmampubm5ycnJ2dnZ2enp6enp6dnZ2cm5qZmJeWlJOSkI+NjIqIhoSCgH58enl3dXNxbmxqZ2VjYF5bWVZUUU5MTEVCP0A+Pj0+PT4+Pz9AQUJDRUZISk1QUlVYW19iZWlsd3p+gYWIi46Rk5aYm52foKGio6Sjop+cm5iVko6LiYaEgoF/fXt6eXh3d3Z2dnV1dXV1dXZ2dnd3eHh5enp7fHx9fn6AgICBgoKDhIWFhoaHh4iIiYmKiouLi4uLi4qKiYiHhoWEg4GBgICAgIB=" type="audio/wav">
+    </audio>
+
+    <script>
+        const ctaBtn = document.getElementById('ctaBtn');
+        const jumpscare = document.getElementById('jumpscare');
+        const scareSound = document.getElementById('scareSound');
+        let hasScared = false;
+
+        // Trigger jump scare after 8 seconds of browsing OR when clicking the button
+        setTimeout(() => {
+            if (!hasScared) {
+                triggerJumpscare();
+            }
+        }, 8000);
+
+        ctaBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!hasScared) {
+                triggerJumpscare();
+            } else {
+                alert('Nice try! The scare only happens once 😄');
+            }
+        });
+
+        function triggerJumpscare() {
+            hasScared = true;
+            jumpscare.classList.add('active');
+            scareSound.play().catch(e => console.log('Audio play failed:', e));
+            
+            setTimeout(() => {
+                jumpscare.classList.remove('active');
+            }, 1500);
+        }
+
+        // Add hover effects to cards
+        const cards = document.querySelectorAll('.work-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.background = 'rgba(255, 255, 255, 1)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.background = 'rgba(255, 255, 255, 0.95)';
+            });
+        });
+    </script>
+</body>
+</html>
